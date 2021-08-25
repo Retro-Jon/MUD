@@ -1,0 +1,24 @@
+[gd_scene load_steps=2 format=2]
+
+[ext_resource path="res://GUI/Entities.gd" type="Script" id=1]
+
+[node name="Entities" type="VBoxContainer"]
+margin_right = 510.0
+margin_bottom = 600.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource( 1 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Players" type="ItemList" parent="."]
+margin_right = 510.0
+margin_bottom = 298.0
+size_flags_vertical = 3
+
+[node name="MOBS" type="ItemList" parent="."]
+margin_top = 302.0
+margin_right = 510.0
+margin_bottom = 600.0
+size_flags_vertical = 3
