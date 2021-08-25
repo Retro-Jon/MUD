@@ -10,7 +10,8 @@ config_version=4
 
 [application]
 
-config/name=" Client"
+config/name="Client"
+run/main_scene="res://ROOT/ROOT.tscn"
 config/icon="res://icon.png"
 
 [physics]
