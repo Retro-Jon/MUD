@@ -15,11 +15,11 @@ func _ready():
 	pass
 
 func _add_user(id):
+	for player in user_names.keys():
+		rpc_id(id, "_spawn_player", player, user_names[player])
+	
 	user_names.keys().append(id)
 	user_names[id] = str(id)
-	
-	for player in user_names.keys:
-		pass
 	
 	rpc("_spawn_player", id, str(id))
 	pass
@@ -30,11 +30,11 @@ func _message_recieved(id, message):
 	
 	if text.begins_with("set username: "):
 		var NAME = text.split(": ")
-		print(NAME)
 		if NAME.size() == 2:
 			user_names[id] = NAME[1]
-			print(user_names[id])
 			rpc("_set_username", id, NAME[1])
 	else:
-		get_tree().multiplayer.send_bytes(message, 0)
+		var relayed_message : String = str(str(user_names[id]) + ": " + text)
+		print(relayed_message)
+		get_tree().multiplayer.send_bytes(relayed_message.to_ascii(), 0)
 	pass

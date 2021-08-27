@@ -4,7 +4,7 @@ var player_file = preload("res://Entities/Player.tscn")
 
 func _ready():
 	global.network.create_client(global.IP, global.PORT)
-	print("Cient created on PORT: ", global.PORT, " at IP: ", IP)
+	print("Cient created on PORT: ", global.PORT, " at IP: ", global.IP)
 	get_tree().network_peer = global.network
 	$GUI.get_node("Chat/ID").text = str(get_tree().get_network_unique_id())
 	pass
